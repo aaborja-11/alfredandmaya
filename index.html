@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf6ef">
+  <meta name="description" content="Alfred & Maya's wedding invitation — July 24, 2027.">
+  <title>Alfred &amp; Maya | Wedding Invitation</title>
+  <style>
+    :root {
+      --cream: #faf6ef;
+      --blush: #efd9d8;
+      --rose: #b77d85;
+      --gold: #bd9b5b;
+      --ink: #594744;
+      --muted: #806b67;
+      --line: #e6d5ca;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    a { color: #9c7275; }
+    .nav {
+      display: flex; justify-content: center; gap: 22px; flex-wrap: wrap;
+      padding: 17px 12px; background: var(--cream); border-bottom: 1px solid #eaded4;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .nav a {
+      color: #795d5d; text-decoration: none; text-transform: uppercase;
+      font: 10px Arial, sans-serif; letter-spacing: 1px;
+    }
+    .hero {
+      min-height: 620px; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 70px 20px; position: relative; overflow: hidden;
+      background: linear-gradient(145deg, #f5e6e2, var(--cream) 52%, #eddbd7);
+    }
+    .hero::before, .hero::after {
+      content: "❀"; position: absolute; color: #bd8a8a; opacity: .3; font-size: 110px;
+    }
+    .hero::before { top: 20px; left: 15px; transform: rotate(-25deg); }
+    .hero::after { bottom: 15px; right: 15px; transform: rotate(25deg); }
+    .hero-inner { position: relative; z-index: 1; max-width: 650px; }
+    .eyebrow {
+      color: var(--gold); font: 10px Arial, sans-serif; letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .names {
+      color: #805d60; font-size: clamp(49px, 10vw, 88px);
+      font-weight: 400; line-height: 1.08;
+    }
+    .amp { color: var(--gold); font-size: 32px; font-style: italic; margin: 8px; }
+    .rule { width: 55px; height: 1px; background: var(--gold); margin: 22px auto; }
+    .outline {
+      display: inline-block; border: 1px solid var(--gold); padding: 12px 23px;
+      color: #806b50; text-decoration: none; font: 10px Arial, sans-serif; letter-spacing: 2px;
+    }
+    .section { padding: 76px 22px; text-align: center; }
+    .heading { font-size: clamp(29px, 5vw, 43px); font-weight: 400; line-height: 1.2; margin: 13px 0 22px; }
+    .intro { font-size: 17px; line-height: 1.9; max-width: 590px; margin: auto; }
+    .countdown {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px;
+      max-width: 440px; margin: 30px auto;
+    }
+    .countdown div { background: #f0dfdc; padding: 17px 5px; }
+    .countdown strong { display: block; color: #94666d; font-size: 29px; font-weight: 400; }
+    .countdown span { color: #8a7771; font: 9px Arial, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; }
+    .venue {
+      max-width: 490px; margin: 18px auto; padding: 27px 20px;
+      border: 1px solid var(--line); background: #fffdf9;
+    }
+    .venue h3 { font-size: 25px; font-weight: 400; margin: 12px 0; }
+    .venue p { color: #786b65; font: 13px/1.8 Arial, sans-serif; }
+    .dress { background: #f1e2df; }
+    .swatches { display: flex; justify-content: center; gap: 13px; margin: 24px auto; }
+    .swatch { width: 49px; height: 49px; border-radius: 50%; border: 1px solid white; box-shadow: 0 1px 4px #bdaaa0; }
+    .gallery {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+      max-width: 650px; margin: 28px auto;
+    }
+    .photo {
+      min-height: 175px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(145deg, #ead0cf, #f8eee5); color: #9d7775; font-size: 30px;
+    }
+    .photo:nth-child(2) { background: linear-gradient(145deg, #e6d7c6, #f5e8dc); }
+    .photo:nth-child(3) { background: linear-gradient(145deg, #d9b9b9, #f2e3df); }
+    .photo:nth-child(4) { background: linear-gradient(145deg, #e8d9c9, #f7efea); }
+    form { max-width: 440px; margin: 28px auto; text-align: left; }
+    label {
+      display: block; margin: 14px 0; text-align: left;
+      font: 11px Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase;
+    }
+    input, select, textarea {
+      width: 100%; margin-top: 6px; padding: 12px; border: 1px solid #dfcec3;
+      border-radius: 0; background: #fffdf9; color: var(--ink); font: 13px Arial, sans-serif;
+    }
+    button {
+      width: 100%; padding: 15px 25px; border: 0; background: #a9747c; color: white;
+      cursor: pointer; font: 10px Arial, sans-serif; letter-spacing: 2px; text-transform: uppercase;
+    }
+    button:hover { background: #93656d; }
+    .footer { padding: 55px 20px; background: #ead6d4; text-align: center; }
+    @media (min-width: 650px) {
+      .gallery { grid-template-columns: repeat(4, 1fr); }
+      .photo { min-height: 220px; }
+    }
+    @media (max-width: 430px) {
+      .nav { gap: 12px; }
+      .nav a { font-size: 9px; }
+      .countdown strong { font-size: 23px; }
+      .section { padding: 60px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#home">Home</a><a href="#story">Our Story</a><a href="#details">Details</a>
+    <a href="#attire">Attire</a><a href="#gallery">Gallery</a><a href="#rsvp">RSVP</a>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <div class="eyebrow">Together with our families</div>
+      <div style="font-size:33px;color:var(--gold);margin:24px 0">✧ ❀ ✧</div>
+      <div class="names">Alfred</div><div class="amp">&amp;</div><div class="names">Maya</div>
+      <div class="rule"></div>
+      <p style="font-size:17px;font-style:italic;color:var(--muted)">Joyfully invite you to celebrate<br>the beginning of their forever.</p>
+      <div style="margin:30px 0 18px;font:12px Arial,sans-serif;letter-spacing:3px;color:#886b63">SATURDAY</div>
+      <div style="font-size:36px;color:#916b6d">24 · 07 · 2027</div>
+      <p class="eyebrow" style="margin:15px 0 25px">Batangas &amp; Cavite · Philippines</p>
+      <a class="outline" href="#details">EXPLORE OUR INVITATION</a>
+    </div>
+  </header>
+
+  <section class="section" id="story">
+    <div class="eyebrow">A celebration of love</div>
+    <h2 class="heading">Our Story</h2><div class="rule"></div>
+    <div style="font-size:35px;color:#c49b83;margin:15px">♡</div>
+    <p class="intro">Two hearts, one beautiful journey, and a lifetime of memories waiting to be made. What began as two individual stories has grown into a love that brings us here today. We are grateful for every chapter that led us to this moment, and we cannot wait to begin our forever surrounded by the people we love.</p>
+    <p style="font-size:15px;font-style:italic;margin-top:25px;color:#a77a7c">With love, Alfred &amp; Maya</p>
+  </section>
+
+  <section class="section" style="background:#f4e9e5">
+    <div class="eyebrow">The big day</div><h2 class="heading">Counting Down to Forever</h2>
+    <p style="font-size:14px">Until we say "I do"</p>
+    <div class="countdown" aria-live="polite">
+      <div><strong id="days">---</strong><span>Days</span></div>
+      <div><strong id="hours">--</strong><span>Hours</span></div>
+      <div><strong id="minutes">--</strong><span>Minutes</span></div>
+      <div><strong id="seconds">--</strong><span>Seconds</span></div>
+    </div>
+    <div class="eyebrow">July 24, 2027</div>
+  </section>
+
+  <section class="section" id="details">
+    <div class="eyebrow">Please join us</div><h2 class="heading">Wedding Details</h2><div class="rule"></div>
+    <div class="venue">
+      <div class="eyebrow">The ceremony</div><div style="font-size:29px;margin:13px">✧</div>
+      <h3>Caleruega Philippines<br>Catholic Church</h3>
+      <p>Brgy. Caylaway, Batulao,<br>Nasugbu, Batangas, Philippines</p>
+      <p style="color:#a47b6a;font-style:italic">Saturday, July 24, 2027 · 6:00 PM</p>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Caleruega+Church+Nasugbu+Batangas" target="_blank" rel="noopener">VIEW CEREMONY LOCATION ↗</a>
+    </div>
+    <div style="font-size:23px;color:var(--gold);margin:22px">↓</div>
+    <div class="venue">
+      <div class="eyebrow">The reception</div><div style="font-size:29px;margin:13px">✧</div>
+      <h3>Hacienda Solange</h3>
+      <p>Brgy. 047 Aguinaldo - Alfonso Road,<br>Alfonso, Cavite, Philippines</p>
+      <p style="color:#a47b6a;font-style:italic">8:00 PM – 12:00 AM</p>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Hacienda+Solange+Alfonso+Cavite" target="_blank" rel="noopener">VIEW RECEPTION LOCATION ↗</a>
+    </div>
+    <p class="intro" style="font-size:14px;margin-top:27px">We look forward to sharing this special day with you. Please allow time for travel between the ceremony and reception venues.</p>
+  </section>
+
+  <section class="section dress" id="attire">
+    <div class="eyebrow">What to wear</div><h2 class="heading">Dress Code</h2><div class="rule"></div>
+    <p class="intro">We invite our guests to dress in elegant formal or semi-formal attire, complementing our romantic wedding palette.</p>
+    <div class="swatches">
+      <div class="swatch" style="background:#efd9d8" title="Blush"></div>
+      <div class="swatch" style="background:#b77d85" title="Dusty rose"></div>
+      <div class="swatch" style="background:#faf6ef" title="Cream"></div>
+      <div class="swatch" style="background:#c2a15e" title="Gold"></div>
+      <div class="swatch" style="background:#a88d83" title="Neutral"></div>
+    </div>
+    <div style="font-size:15px;font-style:italic;margin:20px 0;color:#89666a">Blush · Dusty Rose · Cream · Gold · Neutrals</div>
+    <div style="max-width:500px;margin:30px auto;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div><div class="eyebrow">Ladies</div><p style="font-size:15px;line-height:1.7">Elegant formal dresses or gowns in the suggested palette.</p></div>
+      <div><div class="eyebrow">Gentlemen</div><p style="font-size:15px;line-height:1.7">Formal suits, barongs, or dress shirts with tailored trousers.</p></div>
+    </div>
+    <p style="font:11px Arial,sans-serif;color:#9b7773">Please avoid white and bridal ivory, reserved for the bride.</p>
+  </section>
+
+  <section class="section" id="gallery">
+    <div class="eyebrow">Our favorite moments</div><h2 class="heading">A Little Romance</h2><div class="rule"></div>
+    <p class="intro" style="font-size:14px">A glimpse of our journey together. Our photographs will be added here.</p>
+    <div class="gallery">
+      <div class="photo">♡</div><div class="photo">✿</div><div class="photo">♡</div><div class="photo">✧</div>
+    </div>
+    <p style="font-size:12px;font-style:italic;color:#a47b7c">More beautiful memories to come...</p>
+  </section>
+
+  <section class="section" id="rsvp" style="background:#f3e6e1">
+    <div class="eyebrow">Kindly respond</div><h2 class="heading">RSVP</h2><div class="rule"></div>
+    <p class="intro" style="font-size:15px">Your presence would mean the world to us. Please let us know if you can celebrate with us.</p>
+    <form id="rsvp-form">
+      <label>Full name<input name="guest" required placeholder="Your full name"></label>
+      <label>Will you be joining us?
+        <select name="attendance" required>
+          <option value="">Please select</option><option>Joyfully accepts</option><option>Regretfully declines</option>
+        </select>
+      </label>
+      <label>Number of guests
+        <select name="count"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      </label>
+      <label>Message for the couple<textarea name="message" rows="3" placeholder="Write us a little note (optional)"></textarea></label>
+      <button type="submit">Prepare my RSVP</button>
+      <p id="rsvp-response" role="status" aria-live="polite" style="font:12px/1.7 Arial,sans-serif;margin-top:15px"></p>
+    </form>
+    <p style="font:11px/1.7 Arial,sans-serif;color:#8d7770">This sample RSVP prepares a message for you to copy. It does not automatically send or store responses.</p>
+  </section>
+
+  <footer class="footer">
+    <div style="font-size:29px;color:#b38d65">✧</div>
+    <p class="eyebrow" style="margin-top:18px">The beginning of forever</p>
+    <div style="font-size:39px;color:#936a70;margin:15px 0">Alfred &amp; Maya</div>
+    <p style="font-size:13px;font-style:italic">We can't wait to celebrate with you.</p>
+    <div class="rule"></div>
+    <p style="font:9px Arial,sans-serif;letter-spacing:2px;color:#987c74">JULY 24, 2027 · WITH LOVE, ALWAYS</p>
+  </footer>
+
+  <script>
+    // Countdown uses Philippine time (UTC+8), targeting midnight on July 24, 2027.
+    const weddingDate = new Date("2027-07-24T00:00:00+08:00").getTime();
+    function updateCountdown() {
+      const remaining = Math.max(0, weddingDate - Date.now());
+      const values = {
+        days: Math.floor(remaining / 86400000),
+        hours: Math.floor((remaining % 86400000) / 3600000),
+        minutes: Math.floor((remaining % 3600000) / 60000),
+        seconds: Math.floor((remaining % 60000) / 1000)
+      };
+      for (const [id, value] of Object.entries(values)) {
+        document.getElementById(id).textContent = String(value).padStart(2, "0");
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Demo RSVP: copies the guest's response. Connect a form service to collect submissions.
+    document.getElementById("rsvp-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const message = [
+        "Wedding RSVP — Alfred & Maya",
+        "Name: " + form.get("guest"),
+        "Attendance: " + form.get("attendance"),
+        "Number of guests: " + form.get("count"),
+        "Message: " + (form.get("message") || "None")
+      ].join("\n");
+      const status = document.getElementById("rsvp-response");
+      try {
+        await navigator.clipboard.writeText(message);
+        status.textContent = "Your RSVP details have been copied. Please send them to Alfred & Maya directly.";
+      } catch {
+        status.textContent = message;
+      }
+    });
+  </script>
+</body>
+</html>
